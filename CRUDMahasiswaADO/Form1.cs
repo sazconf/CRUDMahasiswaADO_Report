@@ -8,6 +8,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using System.Data.SqlClient;
+using System.IO;
 
 namespace CRUDMahasiswaADO
 {
@@ -17,6 +18,7 @@ namespace CRUDMahasiswaADO
         string connectionString = "Data Source=SAZZAD_LAPTOP\\SQLSERVERDEV;Initial Catalog=DBAkademikADO;Integrated Security=True";
         private BindingSource bindingSource = new BindingSource();
         private DataTable dtMahasiswa = new DataTable();
+        private byte[] fotoBytes = null;
         public Form1()
         {
 
@@ -83,6 +85,39 @@ namespace CRUDMahasiswaADO
                 MessageBox.Show(
                     "Load Error: " + ex.Message
                 );
+            }
+        }
+
+        private void BindingSource_CurrentChanged(object sender, EventArgs e)
+        {
+            try
+            {
+                DataRowView row =
+                    bindingSource.Current as DataRowView;
+
+                if (row == null)
+                    return;
+
+                if (row["Foto"] != DBNull.Value)
+                {
+                    byte[] imgBytes =
+                        (byte[])row["Foto"];
+
+                    using (MemoryStream ms =
+                        new MemoryStream(imgBytes))
+                    {
+                        picFoto.Image =
+                            Image.FromStream(ms);
+                    }
+                }
+                else
+                {
+                    picFoto.Image = null;
+                }
+            }
+            catch
+            {
+                picFoto.Image = null;
             }
         }
 
@@ -153,6 +188,7 @@ namespace CRUDMahasiswaADO
 
             txtAlamat.DataBindings.Add("Text", bindingSource, "Alamat");
             txtKodeProdi.DataBindings.Add("Text", bindingSource, "KodeProdi");
+            bindingSource.CurrentChanged += BindingSource_CurrentChanged;
         }
 
         private void btnInsert_Click(object sender, EventArgs e)
@@ -212,6 +248,9 @@ namespace CRUDMahasiswaADO
                     "@TanggalDaftar",
                     DateTime.Now
                 );
+
+                cmd.Parameters.AddWithValue("@Foto",
+                (object)fotoBytes ?? DBNull.Value);
 
                 cmd.ExecuteNonQuery();
 
@@ -577,6 +616,28 @@ namespace CRUDMahasiswaADO
         {
             Dashboard frm = new Dashboard();
             frm.Show();
+        }
+
+        private void picFoto_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void btnUploadFoto_Click(object sender, EventArgs e)
+        {
+            OpenFileDialog ofd = new OpenFileDialog();
+
+            ofd.Filter =
+                "Image Files|*.jpg;*.jpeg;*.png;*.bmp";
+
+            if (ofd.ShowDialog() == DialogResult.OK)
+            {
+                picFoto.Image =
+                    Image.FromFile(ofd.FileName);
+
+                fotoBytes =
+                    File.ReadAllBytes(ofd.FileName);
+            }
         }
     }
 }

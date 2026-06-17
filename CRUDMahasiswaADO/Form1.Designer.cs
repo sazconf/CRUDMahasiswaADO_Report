@@ -77,11 +77,14 @@
             this.btnTestInjection = new System.Windows.Forms.Button();
             this.btnRekapData = new System.Windows.Forms.Button();
             this.btnDashboard = new System.Windows.Forms.Button();
+            this.picFoto = new System.Windows.Forms.PictureBox();
+            this.btnUploadFoto = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)(this.mahasiswaBindingSource)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.dBAkademikADODataSet)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.dgvMahasiswa)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.bindingNavigator1)).BeginInit();
             this.bindingNavigator1.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.picFoto)).BeginInit();
             this.SuspendLayout();
             // 
             // txtNIM
@@ -276,7 +279,7 @@
             this.dgvMahasiswa.ReadOnly = true;
             this.dgvMahasiswa.RowHeadersWidth = 51;
             this.dgvMahasiswa.RowTemplate.Height = 24;
-            this.dgvMahasiswa.Size = new System.Drawing.Size(718, 158);
+            this.dgvMahasiswa.Size = new System.Drawing.Size(852, 158);
             this.dgvMahasiswa.TabIndex = 17;
             this.dgvMahasiswa.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dataGridView1_CellContentClick);
             // 
@@ -363,7 +366,7 @@
             this.bindingNavigator1.MovePreviousItem = this.bindingNavigatorMovePreviousItem;
             this.bindingNavigator1.Name = "bindingNavigator1";
             this.bindingNavigator1.PositionItem = this.bindingNavigatorPositionItem;
-            this.bindingNavigator1.Size = new System.Drawing.Size(792, 27);
+            this.bindingNavigator1.Size = new System.Drawing.Size(911, 27);
             this.bindingNavigator1.TabIndex = 18;
             this.bindingNavigator1.Text = "bindingNavigator1";
             // 
@@ -504,9 +507,9 @@
             // 
             // btnRekapData
             // 
-            this.btnRekapData.Location = new System.Drawing.Point(497, 30);
+            this.btnRekapData.Location = new System.Drawing.Point(364, 41);
             this.btnRekapData.Name = "btnRekapData";
-            this.btnRekapData.Size = new System.Drawing.Size(122, 23);
+            this.btnRekapData.Size = new System.Drawing.Size(100, 23);
             this.btnRekapData.TabIndex = 24;
             this.btnRekapData.Text = "RekapData";
             this.btnRekapData.UseVisualStyleBackColor = true;
@@ -514,19 +517,42 @@
             // 
             // btnDashboard
             // 
-            this.btnDashboard.Location = new System.Drawing.Point(646, 30);
+            this.btnDashboard.Location = new System.Drawing.Point(470, 41);
             this.btnDashboard.Name = "btnDashboard";
-            this.btnDashboard.Size = new System.Drawing.Size(75, 23);
+            this.btnDashboard.Size = new System.Drawing.Size(88, 23);
             this.btnDashboard.TabIndex = 25;
             this.btnDashboard.Text = "Dashboard";
             this.btnDashboard.UseVisualStyleBackColor = true;
             this.btnDashboard.Click += new System.EventHandler(this.btnDashboard_Click);
             // 
+            // picFoto
+            // 
+            this.picFoto.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.picFoto.Location = new System.Drawing.Point(734, 45);
+            this.picFoto.Name = "picFoto";
+            this.picFoto.Size = new System.Drawing.Size(150, 150);
+            this.picFoto.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.picFoto.TabIndex = 26;
+            this.picFoto.TabStop = false;
+            this.picFoto.Click += new System.EventHandler(this.picFoto_Click);
+            // 
+            // btnUploadFoto
+            // 
+            this.btnUploadFoto.Location = new System.Drawing.Point(760, 254);
+            this.btnUploadFoto.Name = "btnUploadFoto";
+            this.btnUploadFoto.Size = new System.Drawing.Size(95, 23);
+            this.btnUploadFoto.TabIndex = 27;
+            this.btnUploadFoto.Text = "Upload Foto";
+            this.btnUploadFoto.UseVisualStyleBackColor = true;
+            this.btnUploadFoto.Click += new System.EventHandler(this.btnUploadFoto_Click);
+            // 
             // Form1
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(792, 512);
+            this.ClientSize = new System.Drawing.Size(911, 512);
+            this.Controls.Add(this.btnUploadFoto);
+            this.Controls.Add(this.picFoto);
             this.Controls.Add(this.btnDashboard);
             this.Controls.Add(this.btnRekapData);
             this.Controls.Add(this.btnTestInjection);
@@ -561,6 +587,7 @@
             ((System.ComponentModel.ISupportInitialize)(this.bindingNavigator1)).EndInit();
             this.bindingNavigator1.ResumeLayout(false);
             this.bindingNavigator1.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.picFoto)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -615,6 +642,8 @@
         private System.Windows.Forms.Button btnTestInjection;
         private System.Windows.Forms.Button btnRekapData;
         private System.Windows.Forms.Button btnDashboard;
+        private System.Windows.Forms.PictureBox picFoto;
+        private System.Windows.Forms.Button btnUploadFoto;
     }
 }
 
