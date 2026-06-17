@@ -76,6 +76,7 @@
             this.lblTotal = new System.Windows.Forms.Label();
             this.btnTestInjection = new System.Windows.Forms.Button();
             this.btnRekapData = new System.Windows.Forms.Button();
+            this.btnDashboard = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)(this.mahasiswaBindingSource)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.dBAkademikADODataSet)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.dgvMahasiswa)).BeginInit();
@@ -503,19 +504,30 @@
             // 
             // btnRekapData
             // 
-            this.btnRekapData.Location = new System.Drawing.Point(531, 30);
+            this.btnRekapData.Location = new System.Drawing.Point(497, 30);
             this.btnRekapData.Name = "btnRekapData";
-            this.btnRekapData.Size = new System.Drawing.Size(75, 23);
+            this.btnRekapData.Size = new System.Drawing.Size(122, 23);
             this.btnRekapData.TabIndex = 24;
             this.btnRekapData.Text = "RekapData";
             this.btnRekapData.UseVisualStyleBackColor = true;
             this.btnRekapData.Click += new System.EventHandler(this.btnRekapData_Click);
+            // 
+            // btnDashboard
+            // 
+            this.btnDashboard.Location = new System.Drawing.Point(646, 30);
+            this.btnDashboard.Name = "btnDashboard";
+            this.btnDashboard.Size = new System.Drawing.Size(75, 23);
+            this.btnDashboard.TabIndex = 25;
+            this.btnDashboard.Text = "Dashboard";
+            this.btnDashboard.UseVisualStyleBackColor = true;
+            this.btnDashboard.Click += new System.EventHandler(this.btnDashboard_Click);
             // 
             // Form1
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(792, 512);
+            this.Controls.Add(this.btnDashboard);
             this.Controls.Add(this.btnRekapData);
             this.Controls.Add(this.btnTestInjection);
             this.Controls.Add(this.lblTotal);
@@ -602,6 +614,7 @@
         private System.Windows.Forms.Label lblTotal;
         private System.Windows.Forms.Button btnTestInjection;
         private System.Windows.Forms.Button btnRekapData;
+        private System.Windows.Forms.Button btnDashboard;
     }
 }
 

@@ -572,5 +572,11 @@ namespace CRUDMahasiswaADO
             RekapMahasiswa frm = new RekapMahasiswa();
             frm.Show();
         }
+
+        private void btnDashboard_Click(object sender, EventArgs e)
+        {
+            Dashboard frm = new Dashboard();
+            frm.Show();
+        }
     }
 }
