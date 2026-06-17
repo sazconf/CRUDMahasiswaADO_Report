@@ -79,6 +79,7 @@
             this.btnDashboard = new System.Windows.Forms.Button();
             this.picFoto = new System.Windows.Forms.PictureBox();
             this.btnUploadFoto = new System.Windows.Forms.Button();
+            this.btnImportExcel = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)(this.mahasiswaBindingSource)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.dBAkademikADODataSet)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.dgvMahasiswa)).BeginInit();
@@ -497,7 +498,7 @@
             // 
             // btnTestInjection
             // 
-            this.btnTestInjection.Location = new System.Drawing.Point(485, 253);
+            this.btnTestInjection.Location = new System.Drawing.Point(456, 254);
             this.btnTestInjection.Name = "btnTestInjection";
             this.btnTestInjection.Size = new System.Drawing.Size(144, 23);
             this.btnTestInjection.TabIndex = 23;
@@ -538,7 +539,7 @@
             // 
             // btnUploadFoto
             // 
-            this.btnUploadFoto.Location = new System.Drawing.Point(760, 254);
+            this.btnUploadFoto.Location = new System.Drawing.Point(763, 254);
             this.btnUploadFoto.Name = "btnUploadFoto";
             this.btnUploadFoto.Size = new System.Drawing.Size(95, 23);
             this.btnUploadFoto.TabIndex = 27;
@@ -546,11 +547,22 @@
             this.btnUploadFoto.UseVisualStyleBackColor = true;
             this.btnUploadFoto.Click += new System.EventHandler(this.btnUploadFoto_Click);
             // 
+            // btnImportExcel
+            // 
+            this.btnImportExcel.Location = new System.Drawing.Point(564, 41);
+            this.btnImportExcel.Name = "btnImportExcel";
+            this.btnImportExcel.Size = new System.Drawing.Size(132, 23);
+            this.btnImportExcel.TabIndex = 28;
+            this.btnImportExcel.Text = "Import Excel";
+            this.btnImportExcel.UseVisualStyleBackColor = true;
+            this.btnImportExcel.Click += new System.EventHandler(this.btnImportExcel_Click);
+            // 
             // Form1
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(911, 512);
+            this.Controls.Add(this.btnImportExcel);
             this.Controls.Add(this.btnUploadFoto);
             this.Controls.Add(this.picFoto);
             this.Controls.Add(this.btnDashboard);
@@ -644,6 +656,7 @@
         private System.Windows.Forms.Button btnDashboard;
         private System.Windows.Forms.PictureBox picFoto;
         private System.Windows.Forms.Button btnUploadFoto;
+        private System.Windows.Forms.Button btnImportExcel;
     }
 }
 

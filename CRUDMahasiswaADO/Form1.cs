@@ -9,6 +9,8 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using System.Data.SqlClient;
 using System.IO;
+using ExcelDataReader;
+
 
 namespace CRUDMahasiswaADO
 {
@@ -43,7 +45,9 @@ namespace CRUDMahasiswaADO
             bindingNavigator1.BindingSource = bindingSource;
 
             // Load data (we'll define next)
-            
+
+           
+
             LoadData();
         }
 
@@ -637,6 +641,32 @@ namespace CRUDMahasiswaADO
 
                 fotoBytes =
                     File.ReadAllBytes(ofd.FileName);
+            }
+        }
+
+        private void btnImportExcel_Click(object sender, EventArgs e)
+        {
+            OpenFileDialog ofd = new OpenFileDialog();
+            ofd.Filter = "Excel Files|*.xlsx;*.xls";
+
+            if (ofd.ShowDialog() != DialogResult.OK)
+                return;
+
+            using (var stream = File.Open(ofd.FileName, FileMode.Open, FileAccess.Read))
+            {
+                using (var reader = ExcelReaderFactory.CreateReader(stream))
+                {
+                    var result = reader.AsDataSet(new ExcelDataSetConfiguration()
+                    {
+                        ConfigureDataTable = (_) => new ExcelDataTableConfiguration()
+                        {
+                            UseHeaderRow = true
+                        }
+                    });
+
+                    dgvMahasiswa.AutoGenerateColumns = true;
+                    dgvMahasiswa.DataSource = result.Tables[0];
+                }
             }
         }
     }
